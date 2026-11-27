@@ -1,0 +1,15 @@
+experiment,drafter,opponent,true_win_chance,wins,drafts,seconds
+bots,Greedy,Random,0.5952,611,1000,0
+bots,Pick-rate,Random,0.5393,549,1000,0
+bots,Greedy,Pick-rate,0.559,571,1000,0
+main,MCTS,Random,0.6464,119,200,76
+main,MCTS,Pick-rate,0.6201,113,200,76
+main,MCTS,Greedy,0.5186,93,200,75
+iterations,MCTS 50 iters,Greedy,0.4773,82,200,7
+iterations,MCTS 200 iters,Greedy,0.511,97,200,29
+iterations,MCTS 2000 iters,Greedy,0.5321,50,100,156
+exploration,MCTS c=1.4,Greedy,0.4935,94,200,75
+exploration,MCTS c=0.3,Greedy,0.5092,93,200,75
+rollout,MCTS random rollouts,Greedy,0.5147,91,200,60
+rollout,MCTS model rollouts,Greedy,0.5237,97,200,83
+upper,MCTS + true rules,Greedy,0.5599,23,40,20

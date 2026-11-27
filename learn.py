@@ -7,6 +7,7 @@ from draft import ROLES
 
 GAMES_FILE = "data/games.csv"
 TEST_FRACTION = 0.2
+C_REGULARIZATION = 0.002  #strong regularization: 1,800+ weights would overfit otherwise
 
 #converts a csv line to picks. Basically just reversing what generator.py did
 def load_games(path=GAMES_FILE):
@@ -53,49 +54,111 @@ def pick_ban_rates(games, champions):
     ban_rate = {c: bans[c] / n for c in champions}
     return pick_rate, ban_rate
 
-#turning the team dictionary into a list of 0, -1, 1. The 1 indicates on team A, -1 on team B
-#and 0 is unpicked. Used for logistic regression
-def features(picks, champions):
-    index = {c: i for i, c in enumerate(champions)}
-    x = [0] * len(champions)
-    for champ in picks["A"].values():
-        x[index[champ]] = 1
-    for champ in picks["B"].values():
-        x[index[champ]] = -1
+#every feature the model learns a weight for, built once from the champion roles:
+#  ("champ", c)       -> how good champion c is overall
+#  ("lane", i, j)     -> i's edge over j when they face each other in lane (same role, i < j)
+#  ("syn", i, j)      -> bonus when i and j are on the same team (different roles, i < j)
+def feature_keys(champions, champ_roles):
+    keys = [("champ", c) for c in champions]
+    for x in range(len(champions)):
+        for y in range(x + 1, len(champions)):
+            i, j = champions[x], champions[y]
+            if champ_roles[i] & champ_roles[j]:
+                keys.append(("lane", i, j))
+            else:
+                keys.append(("syn", i, j))
+    return keys
+
+
+#turning one game into a list of numbers for logistic regression, one slot per feature key:
+#  champ: 1 if on team A, -1 if on team B, 0 if unpicked
+#  lane:  1 if A has i facing B's j, -1 if A has j facing B's i, 0 otherwise
+#  syn:   1 if both on team A, -1 if both on team B, 0 otherwise
+def features(picks, index):
+    x = [0] * len(index)
+    a, b = picks["A"], picks["B"]
+
+    for champ in a.values():
+        x[index[("champ", champ)]] = 1
+    for champ in b.values():
+        x[index[("champ", champ)]] = -1
+
+    for role in ROLES:
+        i, j = min(a[role], b[role]), max(a[role], b[role])
+        x[index[("lane", i, j)]] = 1 if a[role] == i else -1
+
+    for team, sign in [(a, 1), (b, -1)]:
+        champs = sorted(team.values())
+        for p in range(len(champs)):
+            for q in range(p + 1, len(champs)):
+                x[index[("syn", champs[p], champs[q])]] = sign
     return x
 
-#trained win model: stores the learned weights over training 8000 games. 
+
+#trained win model: stores the learned weights over the training games
+#weights = champion -> overall value, lane = (i, j) -> i's edge over j, syn = (i, j) -> teammate bonus
 class WinModel:
-    def __init__(self, bias, weights):
-        self.bias = bias          
-        self.weights = weights    
+    def __init__(self, bias, weights, lane, syn):
+        self.bias = bias
+        self.weights = weights
+        self.lane = lane
+        self.syn = syn
 
     #chance team A wins, from a finished draft's picks
     def predict_win(self, picks):
+        a, b = picks["A"], picks["B"]
         score = self.bias
-        for champ in picks["A"].values():
+
+        #champion values: A's add, B's subtract
+        for champ in a.values():
             score += self.weights[champ]
-        for champ in picks["B"].values():
+        for champ in b.values():
             score -= self.weights[champ]
+
+        #lane matchups: A's laner's edge over B's laner in each role
+        for role in ROLES:
+            i, j = a[role], b[role]
+            score += self.lane[(i, j)] if i < j else -self.lane[(j, i)]
+
+        #teammate synergy: A's pairs add, B's pairs subtract
+        for team, sign in [(a, 1), (b, -1)]:
+            champs = sorted(team.values())
+            for p in range(len(champs)):
+                for q in range(p + 1, len(champs)):
+                    score += sign * self.syn[(champs[p], champs[q])]
+
         return 1 / (1 + math.exp(-score))
 
+
 #trains logistic regression on the training games
-def train_model(train_games, champions):
-    #inputs 
-    X = [features(g, champions) for g in train_games]
+def train_model(train_games, champions, champ_roles):
+    keys = feature_keys(champions, champ_roles)
+    index = {k: n for n, k in enumerate(keys)}
+
+    #inputs
+    X = [features(g, index) for g in train_games]
 
     #the answers
     y = [g["a_win"] for g in train_games]
 
-    #creating the model
-    lr = LogisticRegression()
+    #creating the model (C controls how much it trusts rare pairs; lower = more cautious)
+    lr = LogisticRegression(C=C_REGULARIZATION, max_iter=2000)
 
-    #training 
+    #training
     lr.fit(X, y)
 
-    #building a dict of each champion's learned weight 
-    weights = {c: float(lr.coef_[0][i]) for i, c in enumerate(champions)}
-    return WinModel(float(lr.intercept_[0]), weights)
+    #splitting the learned weights back into champion / lane / synergy dicts
+    coef = lr.coef_[0]
+    weights, lane, syn = {}, {}, {}
+    for k, n in index.items():
+        if k[0] == "champ":
+            weights[k[1]] = float(coef[n])
+        elif k[0] == "lane":
+            lane[(k[1], k[2])] = float(coef[n])
+        else:
+            syn[(k[1], k[2])] = float(coef[n])
+    return WinModel(float(lr.intercept_[0]), weights, lane, syn)
+
 
 #fraction of games where the model picked the right winner
 def accuracy(model, games):
@@ -114,7 +177,7 @@ def learn(path=GAMES_FILE):
     champ_roles = champ_roles_from(games) # who plays what roles
     champions = sorted(champ_roles) # getting the list of all champion ids
     pick_rate, ban_rate = pick_ban_rates(train, champions) # getting the popularity of characters
-    model = train_model(train, champions) #train the model
+    model = train_model(train, champions, champ_roles) #train the model
     return { #putting everything in one dict
         "champ_roles": champ_roles,
         "pick_rate": pick_rate,

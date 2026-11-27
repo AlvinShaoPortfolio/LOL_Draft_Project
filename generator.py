@@ -6,7 +6,7 @@ from draft import DRAFT_STATE, ROLES
 from rules import champ_roles, strength
 from referee import play_match
 
-NUM_GAMES = 10000
+NUM_GAMES = 40000
 TEMPERATURE = 0.1   #lower = bots almost always take the strongest champ, higher = closer to random
 OUTPUT = "data/games.csv"
 
