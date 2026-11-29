@@ -1,10 +1,15 @@
 #defining the strength of individual characters and teams as well as 
 #setting traps against strong individual characters to weaken greedy
+import os
 import random
 from draft import ROLES
 
 random.seed(67)
 N = 60
+
+#multiplies every counter (incl. traps). 1 = default world; set the COUNTER_SCALE env variable
+#to make counters matter more (used only by counter_sweep.py)
+COUNTER_SCALE = float(os.environ.get("COUNTER_SCALE", 1))
 
 #champion -> set of roles; 12 per role (0-11 top, 12-23 jungle, 24-35 mid, 36-47 bot, 48-59 support)
 champ_roles = {c: {ROLES[c // 12]} for c in range(N)}
@@ -36,8 +41,8 @@ for i in range(N):
         #the sign decides who has the edge
         v = random.gauss(0, 0.12)
         v = max(-0.4, min(0.4, v))
-        counter[i][j] = v
-        counter[j][i] = -v  #mirror to bottom-left, flipped
+        counter[i][j] = v * COUNTER_SCALE
+        counter[j][i] = -v * COUNTER_SCALE  #mirror to bottom-left, flipped
 
 #individual strengths of champions
 strength = {c: random.gauss(0, 0.08) for c in range(N)}
@@ -47,8 +52,8 @@ for r in ROLES:
     lane = [c for c in range(N) if r in champ_roles[c]]
     best = max(lane, key=lambda c: strength[c])
     rival = random.choice([c for c in lane if c != best])
-    counter[rival][best] = 0.4
-    counter[best][rival] = -0.4  #mirror, flipped
+    counter[rival][best] = 0.4 * COUNTER_SCALE
+    counter[best][rival] = -0.4 * COUNTER_SCALE  #mirror, flipped
 
 #so that it only runs when rules.py directly called
 if __name__ == "__main__":

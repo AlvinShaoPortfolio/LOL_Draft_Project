@@ -13,3 +13,9 @@ exploration,MCTS c=0.3,Greedy,0.5092,93,200,75
 rollout,MCTS random rollouts,Greedy,0.5147,91,200,60
 rollout,MCTS model rollouts,Greedy,0.5237,97,200,83
 upper,MCTS + true rules,Greedy,0.5599,23,40,20
+counters x2,MCTS,Greedy,0.5135,42,100,37
+counters x2,MCTS + true rules,Greedy,0.5852,23,40,19
+counters x3,MCTS,Greedy,0.5682,52,100,38
+counters x3,MCTS + true rules,Greedy,0.5971,23,40,19
+counters x4,MCTS,Greedy,0.5596,49,100,37
+counters x4,MCTS + true rules,Greedy,0.6094,22,40,19
