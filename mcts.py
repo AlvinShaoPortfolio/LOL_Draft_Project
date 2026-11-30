@@ -21,7 +21,7 @@ class Node:
 
 
 class MCTSBot:
-    def __init__(self, model, pick_rate, ban_rate, iterations=500, c=0.03, rollout="pickrate", rng=None):
+    def __init__(self, model, pick_rate, ban_rate, iterations=500, c=0.03, rollout="pickrate", prune_bans=False, rng=None):
         self.model = model
         self.pick_rate = pick_rate
         self.ban_rate = ban_rate
@@ -34,6 +34,9 @@ class MCTSBot:
         #  "model"    -> leans toward champions the win model rates highly
         #  "random"   -> any legal move
         self.rollout_policy = rollout
+        #only search bans in roles the opponent still needs (the website uses this; off by default so
+        #the reported experiments stay reproducible)
+        self.prune_bans = prune_bans
         self.rng = rng or random.Random()
 
     #------------------------------------------------------------------
@@ -53,7 +56,7 @@ class MCTSBot:
     #------------------------------------------------------------------
     #runs all iterations from this state and returns the root of the tree
     def search(self, state):
-        root = Node(state, untried=state.legal_moves())
+        root = Node(state, untried=self.candidate_moves(state))
         for _ in range(self.iterations):
             node = self.select(root)          #1. selection
             node = self.expand(node)          #2. expansion
@@ -73,7 +76,7 @@ class MCTSBot:
             return node
         move = node.untried.pop(self.rng.randrange(len(node.untried)))
         new_state = node.state.next_state(move)
-        untried = [] if new_state.is_done() else new_state.legal_moves()
+        untried = [] if new_state.is_done() else self.candidate_moves(new_state)
         child = Node(new_state, parent=node, move=move, untried=untried)
         node.children.append(child)
         return child
@@ -105,9 +108,20 @@ class MCTSBot:
         avg_a = node.a_value / node.visits
         return avg_a if team == "A" else 1 - avg_a
 
+    #moves the search considers: for bans, skip champions in roles the opponent already filled
+    #(that ban is wasted -- they can't pick it anyway -- and only removes your own options)
+    def candidate_moves(self, state):
+        moves = state.legal_moves()
+        team, action = DRAFT_ORDER[state.step]
+        if not self.prune_bans or action != "ban":
+            return moves
+        opponent = "B" if team == "A" else "A"
+        useful = [c for c in moves if state.picks[opponent][next(iter(state.champ_roles[c]))] is None]
+        return useful or moves
+
     #one rollout move, chosen by the rollout policy
     def rollout_move(self, state):
-        moves = state.legal_moves()
+        moves = self.candidate_moves(state)
         if self.rollout_policy == "random":
             return self.rng.choice(moves)
         if self.rollout_policy == "model":

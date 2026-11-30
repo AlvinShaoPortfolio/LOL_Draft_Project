@@ -2,8 +2,10 @@
 // Team "A" drafts first, "B" second (same as the Python version).
 
 export class DraftState {
-  constructor(model, picks = null, bans = null, step = 0) {
+  // locked = champions picked in earlier games of a Fearless series (unavailable to both teams)
+  constructor(model, picks = null, bans = null, step = 0, locked = new Set()) {
     this.model = model; // has roles, draftOrder, champRole (champion -> role)
+    this.locked = locked;
     // each team starts with all 5 roles empty (null)
     this.picks = picks ?? {
       A: Object.fromEntries(model.roles.map((r) => [r, null])),
@@ -29,7 +31,8 @@ export class DraftState {
       this.model,
       { A: { ...this.picks.A }, B: { ...this.picks.B } },
       new Set(this.bans),
-      this.step + 1
+      this.step + 1,
+      this.locked // never changes during a game, so it's shared
     );
     if (choice === "ban") {
       next.bans.add(champ);
@@ -39,9 +42,9 @@ export class DraftState {
     return next;
   }
 
-  // every champion already banned or picked by either team
+  // every champion already banned or picked by either team, plus Fearless locks
   used() {
-    const used = new Set(this.bans);
+    const used = new Set([...this.bans, ...this.locked]);
     for (const team of ["A", "B"]) {
       for (const c of Object.values(this.picks[team])) if (c !== null) used.add(c);
     }

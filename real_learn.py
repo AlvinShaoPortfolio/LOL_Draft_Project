@@ -72,6 +72,33 @@ def fit(train, champions, C):
     return WinModel(float(lr.intercept_[0]), weights, lane, syn)
 
 
+#temperature that makes predictions best match real outcomes (lowest log loss) on held-out games
+def fit_temperature(model, games):
+    import math
+    scores = []
+    for g in games:
+        p = model.predict_win(g)
+        scores.append(math.log(p / (1 - p)))
+    best = None
+    for T in [t / 20 for t in range(10, 81)]:
+        loss = 0
+        for z, g in zip(scores, games):
+            q = 1 / (1 + math.exp(-z / T))
+            loss -= math.log(q) if g["a_win"] else math.log(1 - q)
+        if best is None or loss < best[1]:
+            best = (T, loss)
+    return best[0]
+
+
+def scale(model, T):
+    return WinModel(
+        model.bias / T,
+        {c: w / T for c, w in model.weights.items()},
+        defaultdict(float, {k: w / T for k, w in model.lane.items()}),
+        defaultdict(float, {k: w / T for k, w in model.syn.items()}),
+    )
+
+
 def main():
     champs = json.load(open(CHAMPS))
     champions = [c["id"] for c in champs]
@@ -87,7 +114,11 @@ def main():
         if best is None or acc > best[1]:
             best = (C, acc)
 
-    model = fit(train, champions, best[0])
+    #calibration: the raw model is overconfident, so find a temperature T on the validation split
+    #(p = sigmoid(score / T)) and divide every weight by T. Same rankings, more honest percentages.
+    T = fit_temperature(fit(fit_set, champions, best[0]), val)
+    print(f"calibration temperature T={T:.2f}")
+    model = scale(fit(train, champions, best[0]), T)
     print(f"chosen C={best[0]} | train {accuracy(model, train):.3f} | held-out test {accuracy(model, test):.3f} "
           f"({len(test)} games never seen in training)")
 
