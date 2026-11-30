@@ -23,7 +23,7 @@ export function predictWin(model, picks) {
   for (const role of model.roles) {
     const i = a[role];
     const j = b[role];
-    score += i < j ? model.lane[`${i},${j}`] : -model.lane[`${j},${i}`];
+    score += i < j ? model.lane[`${i},${j}`] ?? 0 : -(model.lane[`${j},${i}`] ?? 0);
   }
 
   // teammate synergy: A's pairs add, B's pairs subtract
@@ -31,7 +31,7 @@ export function predictWin(model, picks) {
     const champs = Object.values(team);
     for (let p = 0; p < champs.length; p++) {
       for (let q = p + 1; q < champs.length; q++) {
-        score += sign * model.syn[pairKey(champs[p], champs[q])];
+        score += sign * (model.syn[pairKey(champs[p], champs[q])] ?? 0); // unseen pairs count as 0
       }
     }
   }

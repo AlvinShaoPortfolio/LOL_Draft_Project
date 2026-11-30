@@ -1,0 +1,862 @@
+[
+ {
+  "id": 0,
+  "name": "Aatrox",
+  "role": "top"
+ },
+ {
+  "id": 1,
+  "name": "Ahri",
+  "role": "mid"
+ },
+ {
+  "id": 2,
+  "name": "Akali",
+  "role": "mid"
+ },
+ {
+  "id": 3,
+  "name": "Akshan",
+  "role": "top"
+ },
+ {
+  "id": 4,
+  "name": "Alistar",
+  "role": "support"
+ },
+ {
+  "id": 5,
+  "name": "Ambessa",
+  "role": "top"
+ },
+ {
+  "id": 6,
+  "name": "Amumu",
+  "role": "support"
+ },
+ {
+  "id": 7,
+  "name": "Anivia",
+  "role": "mid"
+ },
+ {
+  "id": 8,
+  "name": "Annie",
+  "role": "mid"
+ },
+ {
+  "id": 9,
+  "name": "Aphelios",
+  "role": "bot"
+ },
+ {
+  "id": 10,
+  "name": "Ashe",
+  "role": "bot"
+ },
+ {
+  "id": 11,
+  "name": "Aurelion Sol",
+  "role": "mid"
+ },
+ {
+  "id": 12,
+  "name": "Aurora",
+  "role": "mid"
+ },
+ {
+  "id": 13,
+  "name": "Azir",
+  "role": "mid"
+ },
+ {
+  "id": 14,
+  "name": "Bard",
+  "role": "support"
+ },
+ {
+  "id": 15,
+  "name": "Bel'Veth",
+  "role": "jungle"
+ },
+ {
+  "id": 16,
+  "name": "Blitzcrank",
+  "role": "support"
+ },
+ {
+  "id": 17,
+  "name": "Brand",
+  "role": "bot"
+ },
+ {
+  "id": 18,
+  "name": "Braum",
+  "role": "support"
+ },
+ {
+  "id": 19,
+  "name": "Briar",
+  "role": "jungle"
+ },
+ {
+  "id": 20,
+  "name": "Caitlyn",
+  "role": "bot"
+ },
+ {
+  "id": 21,
+  "name": "Camille",
+  "role": "support"
+ },
+ {
+  "id": 22,
+  "name": "Cassiopeia",
+  "role": "mid"
+ },
+ {
+  "id": 23,
+  "name": "Cho'Gath",
+  "role": "jungle"
+ },
+ {
+  "id": 24,
+  "name": "Corki",
+  "role": "bot"
+ },
+ {
+  "id": 25,
+  "name": "Darius",
+  "role": "top"
+ },
+ {
+  "id": 26,
+  "name": "Diana",
+  "role": "jungle"
+ },
+ {
+  "id": 27,
+  "name": "Dr. Mundo",
+  "role": "jungle"
+ },
+ {
+  "id": 28,
+  "name": "Draven",
+  "role": "bot"
+ },
+ {
+  "id": 29,
+  "name": "Ekko",
+  "role": "mid"
+ },
+ {
+  "id": 30,
+  "name": "Elise",
+  "role": "support"
+ },
+ {
+  "id": 31,
+  "name": "Ezreal",
+  "role": "bot"
+ },
+ {
+  "id": 32,
+  "name": "Fiddlesticks",
+  "role": "support"
+ },
+ {
+  "id": 33,
+  "name": "Fiora",
+  "role": "top"
+ },
+ {
+  "id": 34,
+  "name": "Fizz",
+  "role": "mid"
+ },
+ {
+  "id": 35,
+  "name": "Galio",
+  "role": "mid"
+ },
+ {
+  "id": 36,
+  "name": "Gangplank",
+  "role": "top"
+ },
+ {
+  "id": 37,
+  "name": "Garen",
+  "role": "top"
+ },
+ {
+  "id": 38,
+  "name": "Gnar",
+  "role": "top"
+ },
+ {
+  "id": 39,
+  "name": "Gragas",
+  "role": "top"
+ },
+ {
+  "id": 40,
+  "name": "Graves",
+  "role": "jungle"
+ },
+ {
+  "id": 41,
+  "name": "Gwen",
+  "role": "top"
+ },
+ {
+  "id": 42,
+  "name": "Hecarim",
+  "role": "jungle"
+ },
+ {
+  "id": 43,
+  "name": "Heimerdinger",
+  "role": "bot"
+ },
+ {
+  "id": 44,
+  "name": "Hwei",
+  "role": "mid"
+ },
+ {
+  "id": 45,
+  "name": "Illaoi",
+  "role": "top"
+ },
+ {
+  "id": 46,
+  "name": "Irelia",
+  "role": "top"
+ },
+ {
+  "id": 47,
+  "name": "Ivern",
+  "role": "jungle"
+ },
+ {
+  "id": 48,
+  "name": "Janna",
+  "role": "support"
+ },
+ {
+  "id": 49,
+  "name": "Jarvan IV",
+  "role": "jungle"
+ },
+ {
+  "id": 50,
+  "name": "Jax",
+  "role": "top"
+ },
+ {
+  "id": 51,
+  "name": "Jayce",
+  "role": "top"
+ },
+ {
+  "id": 52,
+  "name": "Jhin",
+  "role": "bot"
+ },
+ {
+  "id": 53,
+  "name": "Jinx",
+  "role": "bot"
+ },
+ {
+  "id": 54,
+  "name": "K'Sante",
+  "role": "top"
+ },
+ {
+  "id": 55,
+  "name": "Kai'Sa",
+  "role": "bot"
+ },
+ {
+  "id": 56,
+  "name": "Kalista",
+  "role": "bot"
+ },
+ {
+  "id": 57,
+  "name": "Karma",
+  "role": "support"
+ },
+ {
+  "id": 58,
+  "name": "Karthus",
+  "role": "jungle"
+ },
+ {
+  "id": 59,
+  "name": "Kassadin",
+  "role": "mid"
+ },
+ {
+  "id": 60,
+  "name": "Katarina",
+  "role": "mid"
+ },
+ {
+  "id": 61,
+  "name": "Kayle",
+  "role": "top"
+ },
+ {
+  "id": 62,
+  "name": "Kayn",
+  "role": "jungle"
+ },
+ {
+  "id": 63,
+  "name": "Kennen",
+  "role": "top"
+ },
+ {
+  "id": 64,
+  "name": "Kha'Zix",
+  "role": "jungle"
+ },
+ {
+  "id": 65,
+  "name": "Kindred",
+  "role": "jungle"
+ },
+ {
+  "id": 66,
+  "name": "Kled",
+  "role": "top"
+ },
+ {
+  "id": 67,
+  "name": "Kog'Maw",
+  "role": "bot"
+ },
+ {
+  "id": 68,
+  "name": "LeBlanc",
+  "role": "mid"
+ },
+ {
+  "id": 69,
+  "name": "Lee Sin",
+  "role": "jungle"
+ },
+ {
+  "id": 70,
+  "name": "Leona",
+  "role": "support"
+ },
+ {
+  "id": 71,
+  "name": "Lillia",
+  "role": "jungle"
+ },
+ {
+  "id": 72,
+  "name": "Lissandra",
+  "role": "mid"
+ },
+ {
+  "id": 73,
+  "name": "Locke",
+  "role": "mid"
+ },
+ {
+  "id": 74,
+  "name": "Lucian",
+  "role": "bot"
+ },
+ {
+  "id": 75,
+  "name": "Lulu",
+  "role": "support"
+ },
+ {
+  "id": 76,
+  "name": "Lux",
+  "role": "support"
+ },
+ {
+  "id": 77,
+  "name": "Malphite",
+  "role": "top"
+ },
+ {
+  "id": 78,
+  "name": "Malzahar",
+  "role": "mid"
+ },
+ {
+  "id": 79,
+  "name": "Maokai",
+  "role": "jungle"
+ },
+ {
+  "id": 80,
+  "name": "Master Yi",
+  "role": "jungle"
+ },
+ {
+  "id": 81,
+  "name": "Mel",
+  "role": "mid"
+ },
+ {
+  "id": 82,
+  "name": "Milio",
+  "role": "support"
+ },
+ {
+  "id": 83,
+  "name": "Miss Fortune",
+  "role": "bot"
+ },
+ {
+  "id": 84,
+  "name": "Mordekaiser",
+  "role": "top"
+ },
+ {
+  "id": 85,
+  "name": "Morgana",
+  "role": "support"
+ },
+ {
+  "id": 86,
+  "name": "Naafiri",
+  "role": "jungle"
+ },
+ {
+  "id": 87,
+  "name": "Nami",
+  "role": "support"
+ },
+ {
+  "id": 88,
+  "name": "Nasus",
+  "role": "top"
+ },
+ {
+  "id": 89,
+  "name": "Nautilus",
+  "role": "support"
+ },
+ {
+  "id": 90,
+  "name": "Neeko",
+  "role": "support"
+ },
+ {
+  "id": 91,
+  "name": "Nidalee",
+  "role": "jungle"
+ },
+ {
+  "id": 92,
+  "name": "Nilah",
+  "role": "bot"
+ },
+ {
+  "id": 93,
+  "name": "Nocturne",
+  "role": "jungle"
+ },
+ {
+  "id": 94,
+  "name": "Nunu & Willump",
+  "role": "jungle"
+ },
+ {
+  "id": 95,
+  "name": "Olaf",
+  "role": "top"
+ },
+ {
+  "id": 96,
+  "name": "Orianna",
+  "role": "mid"
+ },
+ {
+  "id": 97,
+  "name": "Ornn",
+  "role": "top"
+ },
+ {
+  "id": 98,
+  "name": "Pantheon",
+  "role": "jungle"
+ },
+ {
+  "id": 99,
+  "name": "Poppy",
+  "role": "support"
+ },
+ {
+  "id": 100,
+  "name": "Pyke",
+  "role": "support"
+ },
+ {
+  "id": 101,
+  "name": "Qiyana",
+  "role": "jungle"
+ },
+ {
+  "id": 102,
+  "name": "Quinn",
+  "role": "top"
+ },
+ {
+  "id": 103,
+  "name": "Rakan",
+  "role": "support"
+ },
+ {
+  "id": 104,
+  "name": "Rammus",
+  "role": "jungle"
+ },
+ {
+  "id": 105,
+  "name": "Rek'Sai",
+  "role": "top"
+ },
+ {
+  "id": 106,
+  "name": "Rell",
+  "role": "support"
+ },
+ {
+  "id": 107,
+  "name": "Renata Glasc",
+  "role": "support"
+ },
+ {
+  "id": 108,
+  "name": "Renekton",
+  "role": "top"
+ },
+ {
+  "id": 109,
+  "name": "Rengar",
+  "role": "jungle"
+ },
+ {
+  "id": 110,
+  "name": "Riven",
+  "role": "top"
+ },
+ {
+  "id": 111,
+  "name": "Rumble",
+  "role": "top"
+ },
+ {
+  "id": 112,
+  "name": "Ryze",
+  "role": "mid"
+ },
+ {
+  "id": 113,
+  "name": "Samira",
+  "role": "bot"
+ },
+ {
+  "id": 114,
+  "name": "Sejuani",
+  "role": "jungle"
+ },
+ {
+  "id": 115,
+  "name": "Senna",
+  "role": "bot"
+ },
+ {
+  "id": 116,
+  "name": "Seraphine",
+  "role": "support"
+ },
+ {
+  "id": 117,
+  "name": "Sett",
+  "role": "top"
+ },
+ {
+  "id": 118,
+  "name": "Shaco",
+  "role": "jungle"
+ },
+ {
+  "id": 119,
+  "name": "Shen",
+  "role": "support"
+ },
+ {
+  "id": 120,
+  "name": "Shyvana",
+  "role": "jungle"
+ },
+ {
+  "id": 121,
+  "name": "Singed",
+  "role": "top"
+ },
+ {
+  "id": 122,
+  "name": "Sion",
+  "role": "top"
+ },
+ {
+  "id": 123,
+  "name": "Sivir",
+  "role": "bot"
+ },
+ {
+  "id": 124,
+  "name": "Skarner",
+  "role": "jungle"
+ },
+ {
+  "id": 125,
+  "name": "Smolder",
+  "role": "bot"
+ },
+ {
+  "id": 126,
+  "name": "Sona",
+  "role": "support"
+ },
+ {
+  "id": 127,
+  "name": "Soraka",
+  "role": "support"
+ },
+ {
+  "id": 128,
+  "name": "Swain",
+  "role": "mid"
+ },
+ {
+  "id": 129,
+  "name": "Sylas",
+  "role": "mid"
+ },
+ {
+  "id": 130,
+  "name": "Syndra",
+  "role": "mid"
+ },
+ {
+  "id": 131,
+  "name": "Tahm Kench",
+  "role": "support"
+ },
+ {
+  "id": 132,
+  "name": "Taliyah",
+  "role": "mid"
+ },
+ {
+  "id": 133,
+  "name": "Talon",
+  "role": "jungle"
+ },
+ {
+  "id": 134,
+  "name": "Taric",
+  "role": "support"
+ },
+ {
+  "id": 135,
+  "name": "Teemo",
+  "role": "top"
+ },
+ {
+  "id": 136,
+  "name": "Thresh",
+  "role": "support"
+ },
+ {
+  "id": 137,
+  "name": "Tristana",
+  "role": "bot"
+ },
+ {
+  "id": 138,
+  "name": "Trundle",
+  "role": "jungle"
+ },
+ {
+  "id": 139,
+  "name": "Tryndamere",
+  "role": "top"
+ },
+ {
+  "id": 140,
+  "name": "Twisted Fate",
+  "role": "mid"
+ },
+ {
+  "id": 141,
+  "name": "Twitch",
+  "role": "bot"
+ },
+ {
+  "id": 142,
+  "name": "Udyr",
+  "role": "top"
+ },
+ {
+  "id": 143,
+  "name": "Urgot",
+  "role": "top"
+ },
+ {
+  "id": 144,
+  "name": "Varus",
+  "role": "bot"
+ },
+ {
+  "id": 145,
+  "name": "Vayne",
+  "role": "top"
+ },
+ {
+  "id": 146,
+  "name": "Veigar",
+  "role": "mid"
+ },
+ {
+  "id": 147,
+  "name": "Vel'Koz",
+  "role": "mid"
+ },
+ {
+  "id": 148,
+  "name": "Vex",
+  "role": "mid"
+ },
+ {
+  "id": 149,
+  "name": "Vi",
+  "role": "jungle"
+ },
+ {
+  "id": 150,
+  "name": "Viego",
+  "role": "jungle"
+ },
+ {
+  "id": 151,
+  "name": "Viktor",
+  "role": "mid"
+ },
+ {
+  "id": 152,
+  "name": "Vladimir",
+  "role": "mid"
+ },
+ {
+  "id": 153,
+  "name": "Volibear",
+  "role": "top"
+ },
+ {
+  "id": 154,
+  "name": "Warwick",
+  "role": "top"
+ },
+ {
+  "id": 155,
+  "name": "Wukong",
+  "role": "jungle"
+ },
+ {
+  "id": 156,
+  "name": "Xayah",
+  "role": "bot"
+ },
+ {
+  "id": 157,
+  "name": "Xerath",
+  "role": "mid"
+ },
+ {
+  "id": 158,
+  "name": "Xin Zhao",
+  "role": "jungle"
+ },
+ {
+  "id": 159,
+  "name": "Yasuo",
+  "role": "top"
+ },
+ {
+  "id": 160,
+  "name": "Yone",
+  "role": "mid"
+ },
+ {
+  "id": 161,
+  "name": "Yorick",
+  "role": "top"
+ },
+ {
+  "id": 162,
+  "name": "Yunara",
+  "role": "bot"
+ },
+ {
+  "id": 163,
+  "name": "Yuumi",
+  "role": "support"
+ },
+ {
+  "id": 164,
+  "name": "Zaahen",
+  "role": "top"
+ },
+ {
+  "id": 165,
+  "name": "Zac",
+  "role": "jungle"
+ },
+ {
+  "id": 166,
+  "name": "Zed",
+  "role": "mid"
+ },
+ {
+  "id": 167,
+  "name": "Zeri",
+  "role": "bot"
+ },
+ {
+  "id": 168,
+  "name": "Ziggs",
+  "role": "bot"
+ },
+ {
+  "id": 169,
+  "name": "Zilean",
+  "role": "support"
+ },
+ {
+  "id": 170,
+  "name": "Zoe",
+  "role": "mid"
+ },
+ {
+  "id": 171,
+  "name": "Zyra",
+  "role": "jungle"
+ }
+]

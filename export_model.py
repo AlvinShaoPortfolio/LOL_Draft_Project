@@ -5,7 +5,7 @@ import json
 from learn import learn
 from draft import DRAFT_ORDER, ROLES
 
-OUTPUT = "web/public/model.json"
+OUTPUT = "web/public/model-synthetic.json"
 
 
 def main():
@@ -13,6 +13,7 @@ def main():
     m = s["model"]
     champions = sorted(s["champ_roles"])
     data = {
+        "world": "synthetic",
         "roles": ROLES,
         "draftOrder": [list(step) for step in DRAFT_ORDER],
         "champions": [{"id": c, "role": next(iter(s["champ_roles"][c]))} for c in champions],
