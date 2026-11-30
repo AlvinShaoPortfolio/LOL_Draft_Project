@@ -279,5 +279,4 @@ html, body, #root { height: 100%; }
 
 /* position icons */
 .role-icon { display: block; flex: none; }
-.role-tag { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .series-role .role-icon { opacity: 0.9; }

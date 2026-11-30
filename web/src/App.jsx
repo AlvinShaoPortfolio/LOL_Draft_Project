@@ -161,10 +161,7 @@ export default function App() {
           <div className="grid real" role="group" aria-label="Champions">
             {byRole.map(({ role, champs }) => (
               <div className="role-row" key={role}>
-                <span className="role-tag">
-                  <RoleIcon role={role} size={26} />
-                  {ROLE_LABEL[role]}
-                </span>
+                <span className="role-tag">{ROLE_LABEL[role]}</span>
                 <div className="tiles">
                   {champs.length === 0 && <span className="none">No matches</span>}
                   {champs.map((c) => (
