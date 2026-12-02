@@ -85,17 +85,17 @@ Looks 2 moves ahead, our pick and then the enemy's best reply. It only looks at 
 
 ## 3. Evaluation
 
-| Tweak | Result | Notes |
-|---|---|---|
-| MCTS vs Random / Pick-rate / Greedy | 64.6% / 62.0% / 51.9% | synthetic, true win chance |
-| Iterations 50 → 2,000 | 47.7% → 53.2% vs Greedy | |
-| Exploration c 1.4 → 0.03 | 49.4% → 51.9% vs Greedy | |
-| Rollouts random / pick-rate / model | 51.5% / 51.9% / 52.4% vs Greedy | |
-| True rules instead of learned model | 56.0% vs Greedy | ceiling |
-| Counter strength x1 / x2 / x3 / x4 | 51.9 / 51.3 / 56.8 / 56.0% (true rules: 56.0 / 58.5 / 59.7 / 60.9%) | |
-| MCTS vs Alpha-beta (synthetic) | ~50% | |
-| MCTS vs Greedy disagreement | 86–90% of turns | results/disagreement.md |
-| Real data, each vs MCTS opponent (60 games) | MCTS 51.7%, Alpha-beta 48.9%, Greedy 48.4% | model's estimated win chance |
+| Tweak | Result |
+|---|---|
+| MCTS vs Random / Pick-rate / Greedy | 64.6% / 62.0% / 51.9% |
+| Iterations 50 → 2,000 | 47.7% → 53.2% vs Greedy |
+| Exploration c 1.4 → 0.03 | 49.4% → 51.9% vs Greedy |
+| Rollouts random / pick-rate / model | 51.5% / 51.9% / 52.4% vs Greedy |
+| True rules instead of learned model | 56.0% vs Greedy |
+| Counter strength x1 / x2 / x3 / x4 | 51.9 / 51.3 / 56.8 / 56.0% (true rules: 56.0 / 58.5 / 59.7 / 60.9%) |
+| MCTS vs Alpha-beta (synthetic) | ~50% |
+| MCTS vs Greedy disagreement | 86–90% of turns |
+| Real data, each vs MCTS opponent (60 games) | MCTS 51.7%, Alpha-beta 48.9%, Greedy 48.4% |
 
 ### Search parameters 
 Iterations:
