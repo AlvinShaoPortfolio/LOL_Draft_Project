@@ -1,5 +1,6 @@
 // Round-robin tournament for the Compare tab, run off the main thread.
-// Every algorithm drafts Blue against each of the other two (Red). Each game starts from a random
+// The page starts one worker per matchup (6 in all: each algorithm as Blue against each other one as Red),
+// so the matchups run in parallel on separate CPU cores. Each game starts from a random
 // "opening" (the first bans drawn from pro ban rates) so games differ, then the algorithms take over.
 // After each move the worker reports the draft so far (for the live board); after each game, its score.
 import { predictWin } from "./model.js";
@@ -16,17 +17,15 @@ self.onmessage = ({ data }) => {
   else run(data);
 };
 
-async function run({ model, rounds, iterations, opening, locked, moveDelay }) {
+async function run({ model, drafter, opponent, rounds, iterations, opening, locked, moveDelay }) {
   const algos = {
     mcts: (s) => new MCTS(model, { iterations }).topMoves(s, 1)[0].champ,
     greedy: (s) => greedyMove(model, s),
     ab: (s) => alphaBetaMove(model, s).champ,
   };
-  const keys = Object.keys(algos);
-  const pairs = keys.flatMap((d) => keys.filter((o) => o !== d).map((o) => [d, o])); // [Blue, Red]
-  let game = 0;
+  let game = 0; // this worker's own game count
   for (let r = 0; r < rounds; r++) {
-    for (const [drafter, opponent] of pairs) {
+    {
       let s = new DraftState(model, null, null, 0, new Set(locked));
       const history = [];
       while (!s.isDone()) {
