@@ -3,10 +3,8 @@ import { loadModel, predictWin } from "./solver/model.js";
 import { DraftState } from "./solver/draft.js";
 import { MCTS } from "./solver/mcts.js";
 import { loadIcons } from "./icons.js";
-
-// Team A drafts first and is shown as Blue; Team B is Red.
-const SIDE = { A: "Blue", B: "Red" };
-const ROLE_LABEL = { top: "Top", jungle: "Jungle", mid: "Mid", bot: "Bot", support: "Support" };
+import { SIDE, ROLE_LABEL, Portrait, ChampGrid } from "./ui.jsx";
+import CompareView from "./CompareView.jsx";
 const ITERATIONS = 3000;
 
 export default function App() {
@@ -19,6 +17,7 @@ export default function App() {
   const [suggestions, setSuggestions] = useState(null);
   const [thinking, setThinking] = useState(false);
   const [search, setSearch] = useState("");
+  const [tab, setTab] = useState("solver"); // "solver" = MCTS top 3, "compare" = 4 boards: You, MCTS, Greedy, Alpha-beta
 
   // load the trained model (real pro games) and the champion portraits
   useEffect(() => {
@@ -45,21 +44,20 @@ export default function App() {
   // when it's the solver's turn, run MCTS (in a timeout so the board can repaint first)
   useEffect(() => {
     setSuggestions(null);
-    if (!state || !solverTurn) return;
+    if (!state || !solverTurn || tab !== "solver") return;
     setThinking(true);
     const id = setTimeout(() => {
       setSuggestions(new MCTS(model, { iterations: ITERATIONS }).topMoves(state, 3));
       setThinking(false);
     }, 30);
     return () => clearTimeout(id);
-  }, [state, solverTurn, model]);
+  }, [state, solverTurn, model, tab]);
 
   if (error) return <p className="status">{error}</p>;
   if (!model) return <p className="status">Loading the trained model…</p>;
 
   const nameOf = (c) => model.champions.find((x) => x.id === c)?.name ?? `#${c}`;
   const champ = { real: true, nameOf, label: nameOf, icon: (c) => icons[nameOf(c)] };
-  const label = nameOf;
 
   // champions in this game's draft can't be locked (that would undo the draft)
   const usedNow = new Set(state.used());
@@ -77,6 +75,7 @@ export default function App() {
     setHistory([...history, c]);
     setSearch("");
   };
+  // grid badges: the solver's top 3
   const rank = Object.fromEntries((suggestions ?? []).map((s, i) => [s.champ, i + 1]));
 
   // split the history into each team's bans and picks, in the order they happened
@@ -86,15 +85,6 @@ export default function App() {
     slots[t][a].push(c);
   });
 
-  const q = search.trim().toLowerCase();
-  const byRole = model.roles.map((r) => ({
-    role: r,
-    champs: model.champions
-      .filter((c) => c.role === r)
-      .filter((c) => !q || label(c.id).toLowerCase().includes(q))
-      .sort((x, y) => label(x.id).localeCompare(label(y.id), undefined, { numeric: true }))
-      .map((c) => c.id),
-  }));
 
   return (
     <div className="app">
@@ -107,13 +97,25 @@ export default function App() {
         </div>
         <SeriesBan locked={locked} model={model} champ={champ} onUnlock={toggleLock} editing={editLocks} />
         <div className="controls">
-          <button onClick={() => setHistory(history.slice(0, -1))} disabled={!history.length}>
-            Undo
-          </button>
-          <button onClick={() => setHistory([])} disabled={!history.length}>
-            Reset game
-          </button>
-          <button className={editLocks ? "on" : ""} aria-pressed={editLocks} onClick={() => setEditLocks(!editLocks)}>
+          <div className="tabs" role="tablist" aria-label="View">
+            <button role="tab" aria-selected={tab === "solver"} className={tab === "solver" ? "on" : ""} onClick={() => setTab("solver")}>
+              Solver
+            </button>
+            <button role="tab" aria-selected={tab === "compare"} className={tab === "compare" ? "on" : ""} onClick={() => { setTab("compare"); setEditLocks(false); }}>
+              Compare
+            </button>
+          </div>
+          {tab === "solver" && (
+            <>
+              <button onClick={() => setHistory(history.slice(0, -1))} disabled={!history.length}>
+                Undo
+              </button>
+              <button onClick={() => setHistory([])} disabled={!history.length}>
+                Reset game
+              </button>
+            </>
+          )}
+          <button disabled={tab !== "solver"} className={editLocks ? "on" : ""} aria-pressed={editLocks} onClick={() => setEditLocks(!editLocks)}>
             {editLocks ? "Done" : "Series bans"}
           </button>
           <button onClick={() => setLocked(new Set())} disabled={!locked.size}>
@@ -122,6 +124,10 @@ export default function App() {
         </div>
       </header>
 
+      {tab === "compare" ? (
+        <CompareView model={model} champ={champ} locked={locked} />
+      ) : (
+      <>
       <StepRail order={model.draftOrder} step={history.length} />
 
       <main className="board">
@@ -150,38 +156,16 @@ export default function App() {
             champ={champ}
           />
           )}
-          <input
-            className="search"
-            type="search"
-            placeholder="Search champions"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search champions"
+          <ChampGrid
+            model={model}
+            champ={champ}
+            search={search}
+            setSearch={setSearch}
+            isTaken={(c) => (editLocks ? usedNow.has(c) : !legal.has(c))}
+            onChoose={choose}
+            badges={rank}
+            tileProps={(c) => ({ isLocked: locked.has(c), editLocks, done })}
           />
-          <div className="grid real" role="group" aria-label="Champions">
-            {byRole.map(({ role, champs }) => (
-              <div className="role-row" key={role}>
-                <span className="role-tag">{ROLE_LABEL[role]}</span>
-                <div className="tiles">
-                  {champs.length === 0 && <span className="none">No matches</span>}
-                  {champs.map((c) => (
-                    <ChampTile
-                      key={c}
-                      c={c}
-                      role={role}
-                      champ={champ}
-                      taken={editLocks ? usedNow.has(c) : !legal.has(c)}
-                      isLocked={locked.has(c)}
-                      editLocks={editLocks}
-                      done={done}
-                      rank={rank[c]}
-                      onChoose={choose}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
 
         <TeamColumn side="B" picks={slots.B.pick} model={model} champ={champ} active={team === "B" && action === "pick"} />
@@ -191,7 +175,8 @@ export default function App() {
         <BanRow side="A" bans={slots.A.ban} champ={champ} active={team === "A" && action === "ban"} />
         <BanRow side="B" bans={slots.B.ban} champ={champ} active={team === "B" && action === "ban"} />
       </section>
-
+      </>
+      )}
     </div>
   );
 }
@@ -235,35 +220,6 @@ function SeriesBan({ locked, model, champ, onUnlock, editing }) {
         </div>
       )}
     </section>
-  );
-}
-
-function Portrait({ c, champ, size = "md" }) {
-  const src = champ.icon(c);
-  if (src) return <img className={`portrait ${size}`} src={src} alt="" loading="lazy" />;
-  const text = champ.real ? champ.nameOf(c).replace(/[^A-Za-z ]/g, "").split(" ").map((w) => w[0]).join("").slice(0, 2) : c;
-  return <span className={`portrait ${size} fallback`}>{text}</span>;
-}
-
-function ChampTile({ c, role, champ, taken, isLocked, editLocks, done, rank, onChoose }) {
-  return (
-    <button
-      className={`tile role-${role}${taken ? " taken" : ""}${isLocked ? " locked" : ""}${rank ? " suggested" : ""}`}
-      onClick={() => onChoose(c)}
-      disabled={taken || (done && !editLocks)}
-      aria-label={`${champ.label(c)}, ${ROLE_LABEL[role]}${rank ? `, solver pick ${rank}` : ""}`}
-      title={isLocked ? `${champ.label(c)} (used earlier in the series)` : champ.label(c)}
-    >
-      {champ.real ? (
-        <>
-          <Portrait c={c} champ={champ} />
-          <span className="tile-name">{champ.nameOf(c)}</span>
-        </>
-      ) : (
-        <span className="tile-id">{c}</span>
-      )}
-      {rank && <span className="tile-rank">{rank}</span>}
-    </button>
   );
 }
 

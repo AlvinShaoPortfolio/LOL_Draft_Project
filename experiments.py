@@ -9,7 +9,7 @@ import sys
 import time
 
 from learn import learn, accuracy
-from bots import RandomBot, PickRateBot, GreedyBot
+from bots import RandomBot, PickRateBot, GreedyBot, AlphaBetaBot
 from mcts import MCTSBot
 from tournament import run_matchup
 import referee
@@ -85,6 +85,18 @@ def main(which):
     if which in ("rollout", "all"):
         for r in ["random", "model"]:
             matchup("rollout", f"MCTS {r} rollouts", "Greedy", mcts(rollout=r), greedy, roles, 200)
+
+    #minimax with alpha-beta (depth 2, beam 10) against the baselines and MCTS
+    if which in ("alphabeta", "all"):
+        ab = AlphaBetaBot(model)
+        matchup("alphabeta", "Alpha-beta", "Random", ab, rand, roles, 200)
+        matchup("alphabeta", "Alpha-beta", "Pick-rate", ab, pickrate, roles, 200)
+        matchup("alphabeta", "Alpha-beta", "Greedy", ab, greedy, roles, 200)
+        matchup("alphabeta", "MCTS", "Alpha-beta", mcts(), ab, roles, 200)
+        #MCTS with the website's settings: ban pruning + competent (model) rollouts
+        web = MCTSBot(model, pr, br, rollout="model", prune_bans=True, rng=random.Random(0))
+        matchup("alphabeta", "MCTS (web settings)", "Greedy", web, greedy, roles, 200)
+        matchup("alphabeta", "MCTS (web settings)", "Alpha-beta", web, ab, roles, 200)
 
     #upper bound: same search, but scored with the true rules instead of the learned model
     if which in ("upper", "all"):

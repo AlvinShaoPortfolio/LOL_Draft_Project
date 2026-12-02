@@ -1,4 +1,4 @@
-// Loads model.json (exported by export_model.py) and scores finished drafts,
+// Loads the trained win model (model-real.json, exported by real_learn.py) and scores finished drafts,
 // the same way WinModel.predict_win does in learn.py.
 
 export async function loadModel(url) {

@@ -19,3 +19,13 @@ counters x3,MCTS,Greedy,0.5682,52,100,38
 counters x3,MCTS + true rules,Greedy,0.5971,23,40,19
 counters x4,MCTS,Greedy,0.5596,49,100,37
 counters x4,MCTS + true rules,Greedy,0.6094,22,40,19
+alphabeta,Alpha-beta,Random,0.6439,121,200,11
+alphabeta,Alpha-beta,Pick-rate,0.621,109,200,12
+alphabeta,Alpha-beta,Greedy,0.5989,106,200,12
+alphabeta,MCTS,Alpha-beta,0.4977,65,150,67
+alphabeta,MCTS (web settings),Greedy,0.5296,57,120,52
+alphabeta,MCTS (web settings),Alpha-beta,0.5054,54,120,60
+alphabeta,MCTS + true rules,Alpha-beta,0.5283,16,30,16
+real_vs_mcts (model win chance; drafts Blue),MCTS,MCTS 3000 iters,0.517,,60,496
+real_vs_mcts (model win chance; drafts Blue),Alpha-beta,MCTS 3000 iters,0.489,,60,268
+real_vs_mcts (model win chance; drafts Blue),Greedy,MCTS 3000 iters,0.484,,60,249
