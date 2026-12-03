@@ -98,6 +98,13 @@ def main(which):
         matchup("alphabeta", "MCTS (web settings)", "Greedy", web, greedy, roles, 200)
         matchup("alphabeta", "MCTS (web settings)", "Alpha-beta", web, ab, roles, 200)
 
+    #parameter: does more search let MCTS pull ahead of alpha-beta? (not in "all": slow)
+    if which == "abiters":
+        ab = AlphaBetaBot(model)
+        matchup("abiters", "MCTS 2000 iters", "Alpha-beta", mcts(iters=2000), ab, roles, 100)
+        web = MCTSBot(model, pr, br, iterations=2000, rollout="model", prune_bans=True, rng=random.Random(0))
+        matchup("abiters", "MCTS 2000 iters (web settings)", "Alpha-beta", web, ab, roles, 100)
+
     #upper bound: same search, but scored with the true rules instead of the learned model
     if which in ("upper", "all"):
         matchup("upper", "MCTS + true rules", "Greedy", mcts(m=TrueRules()), greedy, roles, 40)

@@ -29,3 +29,7 @@ alphabeta,MCTS + true rules,Alpha-beta,0.5283,16,30,16
 real_vs_mcts (model win chance; drafts Blue),MCTS,MCTS 3000 iters,0.517,,60,496
 real_vs_mcts (model win chance; drafts Blue),Alpha-beta,MCTS 3000 iters,0.489,,60,268
 real_vs_mcts (model win chance; drafts Blue),Greedy,MCTS 3000 iters,0.484,,60,249
+abiters,MCTS 2000 iters,Alpha-beta,0.5079,44,100,258
+abiters,MCTS 2000 iters (web settings),Alpha-beta,0.508,42,100,288
+counters x3,Alpha-beta,Greedy,0.5767,52,100,9
+counters x3,MCTS,Alpha-beta,0.5057,46,100,68

@@ -18,6 +18,8 @@ My project will revolve around this part of league of legends. Essentially, can 
 
 ## Draft as a Search Problem
 
+![State and action: how one move changes the draft state](Presentation%20Images/States.png)
+
 Draft is a 2 person, turn based game. 
 
 A state holds the bans, each team’s picks, and the turn number. 
@@ -50,6 +52,18 @@ So from the 40,000 simulated games we need to figure out the actual individual s
 
 ### MCTS
 
+![MCTS iteration 1](Presentation%20Images/mcts_iteration_1.png)
+
+![MCTS iteration 2](Presentation%20Images/mcts_iteration_2.png)
+
+![MCTS iteration 3](Presentation%20Images/mcts_iteration_3.png)
+
+![MCTS iteration 4](Presentation%20Images/mcts_iteration_4.png)
+
+![MCTS iteration 5](Presentation%20Images/mcts_iteration_5.png)
+
+![MCTS iteration 6](Presentation%20Images/mcts_iteration_6.png)
+
 Since the search space is absolutely huge depending on the number of champions in the world it is impractical to exhaustively search for the optimal pick. So instead of exhaustively searching, we can use MCTS to walk through promising choices and to simulate games to find a pick that is close to optimal.
 
 So how MCTS works is lets say we are at a state where there are 3 characters to pick: Ashe, Caitlyn, and Vayne. The current draft is the root and there are 3 untried moves. With each iteration we run 4 steps: select, expand, rollout, backpropagation.
@@ -81,6 +95,9 @@ Take the rollout score and walk the path back up to the root. Each node on the p
 Take the champion that has the highest learned strength.
 
 - **Alpha-beta with minimax:**
+
+![Alpha-beta pruning example](Presentation%20Images/alpha_beta.png)
+
 Looks 2 moves ahead, our pick and then the enemy's best reply. It only looks at the top 10 champions by learned strength, and after those 2 moves it finishes the rest of the draft greedily and scores it with the win model. Minimax assumes the enemy will always pick whatever is worst for us, so we pick the move whose worst case is the best. If an option is already worse than something we've found, we stop checking it, so it's faster but still gets the same answer.
 
 ## 3. Evaluation
