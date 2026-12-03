@@ -144,11 +144,6 @@ MCTS roughly ties alpha beta in the synthetic world.
 
 Real data: MCTS 51.7%, alpha-beta 48.9%, Greedy 48.4%.
 
-## 4. Limitations and future work
-
-- It is currently not possible to flexibly draft picks that can fit multiple roles.
-
-
 # Running the code
 
 ## Requirements
