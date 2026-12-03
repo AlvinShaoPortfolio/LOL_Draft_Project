@@ -10,7 +10,12 @@ League of legends is a 5v5 MOBA where you select your champions and battle again
 
 The map is made up of three lanes and a jungle. The 5 roles consist of your two solo laners in the top and mid lane, a jungler, and a bot laner and a support. Before you load into the game you have to select your champions. 
 
+- Laning: [BLG vs T1, Game 4, Worlds 2026 semifinal](https://youtu.be/a9qRoxg-74Y?t=773)
+- Teamfighting: [BLG vs T1, Game 4, Worlds 2026 semifinal](https://youtu.be/a9qRoxg-74Y?t=1477)
+
 This is done through a phase known as draft where you ban and select champions based on their individual strengths, their ability to synergize with each other, and how strong they are against the enemy champions.
+
+- Drafting: [BLG vs T1, Game 4, Worlds 2026 semifinal](https://youtu.be/a9qRoxg-74Y?t=1)
 
 There are two sides, blue and red. The order of drafting basically starts with 3 bans on each side.
 
