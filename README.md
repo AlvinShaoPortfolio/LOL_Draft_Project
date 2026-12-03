@@ -2,7 +2,7 @@
 
 **Live demo:** https://alvinshaoportfolio.github.io/LOL_Draft_Project/
 
-# Report
+# Report      
 
 ## The problem
 
@@ -37,6 +37,11 @@ The legal actions are champions that haven’t been banned or picked. If it is a
 
 Our terminal state is at turn 20 or when all moves have been taken. At this state we will take the draft and use our win model to score the draft. The score is Blue’s win chance so Blue wants to keep it high while Red wants to keep it low.
 
+- **State space:** every possible draft state
+- **Transition model:** given a state and an action, the next state is the same draft with the champion added to the bans or the current team’s picks (depending on the turn in the draft order), and the turn number goes up by 1.
+- **Goal:** the terminal state after all 20 moves
+- **Search tree:** the root is the current draft, each level is one turn, and each branch is one champion choice. The leaves are finished drafts at depth 20.
+- **Branching factor:** about 170 at the start (any champion can be banned), shrinking to about 30 for the last picks as roles fill up. That is roughly 10^41 possible drafts with the 172 real champions 
 
 ## 2. Approach
 
@@ -51,9 +56,22 @@ I have 2 bots that look at each champion that is selectable and randomly select 
 
 Then I have a function that gives a point to whichever individual wins their matchup and then 2 points for whatever team wins a fight. Each of these are determined by a roll and whatever team gets 4/7 points wins the match.
 
+**Getting the true win rate:** to grade a draft, the referee uses the hidden rules to compute each team's chance of winning every lane and the team fight, then adds up the probability of all 64 outcomes where Blue gets 4 or more points.
+
 ### Win model
 
 So from the 40,000 simulated games we need to figure out the actual individual strength of each champion, their counters, and their synergies. So as I go through each of these games, I am nudging the stats for each of these 3 stats up or down slightly. After a large sample of games the real effects start to add up.
+
+This is a logistic regression model trained with scikit-learn. To score a draft, it adds up the values and turns the total into a win percentage.
+
+- Blue’s combined champion strength is +0.15
+- Red’s combined champion strength is +0.06
+- counters are +0.03 for Blue
+- synergies are +0.02 for Blue
+
+Combined: +0.20 − 0.06 = +0.14, which turns into a 53.5% win chance for Blue.
+
+To check the model, I compared it to the true win rate on 2,000 drafts it never trained on. It is off by about 3 points on average (about 5 if you just guessed 50%), and it gets the right side of 50% about three quarters of the time. That is not perfect, mostly because every game is decided by dice rolls, so there is a lot of noise to learn 60 champions and their counters and synergies from.
 
 ### MCTS
 
@@ -105,6 +123,10 @@ Take the champion that has the highest learned strength.
 
 Looks 2 moves ahead, our pick and then the enemy's best reply. It only looks at the top 10 champions by learned strength, and after those 2 moves it finishes the rest of the draft greedily and scores it with the win model. Minimax assumes the enemy will always pick whatever is worst for us, so we pick the move whose worst case is the best. If an option is already worse than something we've found, we stop checking it, so it's faster but still gets the same answer.
 
+For example, say we look at the champion with the highest individual strength, Ashe. We check all of Red’s responses, and our worst-case win chance after taking Ashe is 53%. That’s our bar. When we look at other champions, if one has a worse bar, like Caitlyn at 50%, we prune Caitlyn and stick with Ashe.
+
+Both baselines are nearsighted: Greedy completely ignores counter picks, and alpha-beta can't plan for synergies between picks several turns apart.
+
 ## 3. Evaluation
 
 | Tweak | Result |
@@ -115,16 +137,17 @@ Looks 2 moves ahead, our pick and then the enemy's best reply. It only looks at 
 | Rollouts random / pick-rate / model | 51.5% / 51.9% / 52.4% vs Greedy |
 | True rules instead of learned model | 56.0% vs Greedy |
 | Counter strength x1 / x2 / x3 / x4 | 51.9 / 51.3 / 56.8 / 56.0% (true rules: 56.0 / 58.5 / 59.7 / 60.9%) |
-| MCTS vs Alpha-beta (synthetic) | ~50% |
+| MCTS vs Alpha-beta (synthetic) | ~50% at 500 simulations, 50.8% at 2,000, 50.6% with 3x counters |
 | MCTS vs Greedy disagreement | 86–90% of turns |
 | Real data, each vs MCTS opponent (60 games) | MCTS 51.7%, Alpha-beta 48.9%, Greedy 48.4% |
+| Real data, round-robin tournament (head to head) | MCTS 25–15 vs Alpha-beta, 38–2 vs Greedy |
 
 ### Search parameters 
 Iterations:
 How many simulated MCTS runs before choosing a move. I tried 50 and 2000 and the winrates went from 47.7% to 53.2%. At 50 there is too few rollouts so it had too much noise. So increasing the number of iterations made the average settle more towards the truth.
 
 C:
-c controls the exploration bonus in the UCB1 formula. When I lowered it from 1.4 --> 0.03 it balanced exploitation better which led the model to be able to focus on good sub branches. 
+c controls the exploration bonus in the UCB1 formula. Lowering it from 1.4 to 0.03 raised MCTS from 49.4% to 51.9% against Greedy. The win chances are all close together, so with 1.4 the exploration bonus overpowered the actual scores: visits got spread evenly and simulations were wasted on bad moves. With 0.03 the scores actually matter.
 
 rollouts:
 The way i selected rollouts was to randomly pick champions for the rollouts but weighted more towards stronger champions so the drafts would look more like real drafts.
@@ -134,7 +157,7 @@ For the simulated game, the true rule winrate sits at about 56% while the learne
 
 If I make counters 3x stronger in the simulated games, MCTS's win rate goes up to 56.8%, because looking ahead to punish picks matters more when counters are stronger.
 
-### Greedy, Alpha-beta, real data
+### Greedy, Alpha-beta
 
 MCTS beats Random 64.6%, Pick-rate 62.0%, Greedy 51.9%.
 
@@ -142,7 +165,15 @@ It disagrees with Greedy on 86–90% of turns.
 
 MCTS roughly ties alpha beta in the synthetic world.
 
-Real data: MCTS 51.7%, alpha-beta 48.9%, Greedy 48.4%.
+### Why does MCTS tie alpha-beta in the synthetic world?
+
+In the synthetic world, individual strengths and direct counters are the biggest deciding factors, and both only need about 2 moves of lookahead, which alpha-beta already does. MCTS searches deeper, but most moves are about equally good, so it finds nothing extra: the two pick different champions on most turns but end up with equally strong drafts. Even with counters 3x stronger it stayed even (50.6%).
+
+On real data, MCTS beats alpha-beta. My guess is that real drafts have more going on as with 172 champions there are more synergies between teammates, so looking further ahead pays off more.
+
+### How is it intelligent?
+
+MCTS considers the future of the draft and plans around the opponent. Because it simulates rollouts of the rest of the draft, it can deny strong champions and counter-pick when counters matter more. It disagrees with Greedy on almost 90% of turns and still wins more, and when counters were made 3x stronger it started counter-picking 67% of the time instead of 43%.
 
 # Running the code
 
